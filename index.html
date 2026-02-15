@@ -343,14 +343,7 @@
         </div>
     </div>
 
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="loader-content">
-            <img src="https://drive.google.com/thumbnail?id=11zuFvz8D3AL_OEOZ3cbJ1uZ3XHFm-PE5&sz=s400" alt="Loading..."
-                class="loader-logo">
-            <div class="loader-circle"></div>
-        </div>
-    </div>
+
 
     <!-- Background Animation Layer -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -481,7 +474,7 @@
                 world
                 of networking</p>
             <h1
-                class="text-5xl sm:text-6xl md:text-8xl lg:text-8xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-brand-cream to-brand-greyblue drop-shadow-2xl animate-[reveal_1.5s_ease-out_forwards] break-words w-full">
+                class="text-6xl sm:text-6xl md:text-8xl lg:text-8xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-brand-cream to-brand-greyblue drop-shadow-2xl animate-[reveal_1.5s_ease-out_forwards] break-words w-full">
                 CAPS CONFLUENCE
             </h1>
             <style>
@@ -613,16 +606,29 @@
                 /* Globe Animation */
                 .globe-container {
                     position: absolute;
-                    top: 65%;
-                    /* Adjusted position relative to hero container */
+                    top: 55%;
+                    /* Moved up slightly for better mobile fit */
                     left: 50%;
                     transform: translate(-50%, 0);
-                    width: 600px;
-                    height: 600px;
+
+                    /* Responsive Sizes: Mobile First */
+                    width: 300px;
+                    height: 300px;
+
                     z-index: -1;
                     opacity: 0;
                     transition: opacity 2s ease-in-out;
                     pointer-events: none;
+                }
+
+                /* Desktop Size */
+                @media (min-width: 768px) {
+                    .globe-container {
+                        width: 600px;
+                        height: 600px;
+                        top: 65%;
+                        /* Keep or adjust if needed */
+                    }
                 }
 
                 .globe {
@@ -630,7 +636,8 @@
                     height: 100%;
                     border-radius: 50%;
                     /* Political Map Texture */
-                    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1000px-World_map_-_low_resolution.svg.png');
+                    /* Political Map Texture */
+                    background: url('canvas/world_map.png');
                     background-size: 200% 100%;
                     box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(203, 187, 104, 0.4);
                     animation: rotateGlobe 30s linear infinite;
@@ -660,49 +667,7 @@
                     }
                 }
 
-                /* Preloader */
-                #preloader {
-                    position: fixed;
-                    inset: 0;
-                    background-color: #0a0a0a;
-                    z-index: 99999;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    transition: opacity 0.5s ease-out, visibility 0.5s;
-                }
 
-                .loader-content {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 1.5rem;
-                }
-
-                .loader-circle {
-                    width: 60px;
-                    height: 60px;
-                    border: 4px solid rgba(48, 87, 146, 0.3);
-                    border-top: 4px solid #cbbb68;
-                    border-radius: 50%;
-                    animation: spin 1s linear infinite;
-                }
-
-                .loader-logo {
-                    height: 40px;
-                    width: auto;
-                    animation: pulse-gold 2s infinite ease-in-out;
-                }
-
-                @keyframes spin {
-                    0% {
-                        transform: rotate(0deg);
-                    }
-
-                    100% {
-                        transform: rotate(360deg);
-                    }
-                }
 
                 /* Schedule Ticker */
                 .ticker-wrap {
@@ -824,6 +789,11 @@
                         const p = document.querySelector('p.uppercase'); // "Welcome to..."
                         const countdown = document.getElementById('countdown');
 
+                        // Switch Video Logic
+                        if (window.setupCelebrationVideo) {
+                            window.setupCelebrationVideo();
+                        }
+
                         // Fade out old elements instantly (they are covered)
                         if (p) p.style.display = 'none';
                         if (countdown) countdown.style.display = 'none';
@@ -831,8 +801,8 @@
                         // Scramble/Decode Effect
                         scrambleDecode(h1, "WE ARE LIVE");
                         h1.classList.add('text-brand-yellow'); // Base color
-                        h1.classList.remove('text-white'); // ensure no conflict
-                        h1.classList.add('mt-24', 'md:mt-32'); // Move text down to center
+                        h1.classList.remove('text-white', 'text-5xl'); // Remove default text size and color
+                        h1.classList.add('text-4xl', 'md:text-8xl', 'mt-24', 'md:mt-32', 'whitespace-nowrap'); // Force no wrap and adjust size
 
                         h2.innerText = "The Future Begins Now";
                         h2.classList.add('text-white', 'scale-110');
@@ -993,11 +963,6 @@
 
                 // Start everything only after load
                 window.addEventListener('load', () => {
-                    const preloader = document.getElementById('preloader');
-                    if (preloader) {
-                        preloader.style.opacity = '0';
-                        preloader.style.visibility = 'hidden';
-                    }
 
                     // Start Countdown Loop
                     setInterval(updateCountdown, 1000);
@@ -1264,12 +1229,13 @@
                     </video>
 
                     <!-- Overlay/Gradient -->
-                    <div
+                    <div id="video-gradient-overlay"
                         class="absolute inset-0 bg-gradient-to-t from-brand-darkblue/80 via-transparent to-transparent pointer-events-none">
                     </div>
 
                     <!-- Optional Caption -->
-                    <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-brand-cream z-10">
+                    <div id="video-caption-overlay"
+                        class="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-brand-cream z-10">
                         <h3 class="text-2xl md:text-4xl font-bold uppercase tracking-widest drop-shadow-md">SEE YOU ON
                             16th.....
                         </h3>
@@ -2004,27 +1970,18 @@
     </style>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const video = document.getElementById('highlight-video');
-            if (video) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            video.play().catch(e => console.log("Autoplay prevented:", e));
-                        } else {
-                            video.pause();
-                        }
-                    });
-                }, { threshold: 0.25 }); // Play when 25% visible to ensure it starts easily
+            const video1 = document.getElementById('highlight-video');
+            const video2 = document.getElementById('highlight-video-2');
+            const muteBtn = document.getElementById('mute-toggle');
 
-                observer.observe(video);
+            // State to track if we are in celebration mode
+            let isCelebrationMode = false;
+            let celebrationReady = false; // Gate for celebration video playback
 
-                // Mute Toggle Logic
-                const muteBtn = document.getElementById('mute-toggle');
-
+            if (video1 && video2) {
                 // Video Sequence Logic
-                const video1 = document.getElementById('highlight-video');
-                const video2 = document.getElementById('highlight-video-2');
                 const transitionDelay = 1500; // 1.5 seconds
+                let transitionTimeout; // Track timeout to clear it on switch
 
                 // Helper to fade out and pause
                 const fadeOut = (vid) => {
@@ -2033,47 +1990,155 @@
                 };
 
                 // Helper to fade in and play
-                const fadeIn = (vid, sourceVid) => {
+                const fadeIn = (vid, linkMuteTo) => {
+                    // Safety: Don't fade in video2 if we are in celebration mode
+                    if (isCelebrationMode && vid === video2) return;
+
                     vid.currentTime = 0;
                     vid.classList.remove('opacity-0', 'pointer-events-none');
                     vid.play().catch(e => console.log("Play error:", e));
-                    vid.muted = sourceVid.muted; // Sync mute
+                    if (linkMuteTo) vid.muted = linkMuteTo.muted; // Sync mute
                 };
 
-                // Play 2 when 1 ends
-                video1.addEventListener('ended', () => {
+                // Named functions for event listeners so we can remove them
+                const onVideo1Ended = () => {
+                    if (isCelebrationMode) return; // Should not happen if loop is true, but safety
                     fadeOut(video1);
-                    setTimeout(() => {
+                    clearTimeout(transitionTimeout);
+                    transitionTimeout = setTimeout(() => {
                         fadeIn(video2, video1);
                     }, transitionDelay);
-                });
+                };
 
-                // Play 1 when 2 ends (Loop)
-                video2.addEventListener('ended', () => {
+                const onVideo2Ended = () => {
+                    if (isCelebrationMode) return;
                     fadeOut(video2);
-                    setTimeout(() => {
+                    clearTimeout(transitionTimeout);
+                    transitionTimeout = setTimeout(() => {
                         fadeIn(video1, video2);
                     }, transitionDelay);
-                });
+                };
+
+                // Mute logic
+                const toggleMute = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // Toggle both to keep in sync
+                    const isMuted = !video1.muted;
+                    video1.muted = isMuted;
+                    video2.muted = isMuted;
+
+                    const icon = muteBtn.querySelector('i');
+                    if (isMuted) {
+                        icon.className = 'fas fa-volume-mute text-xl w-6 h-6 flex items-center justify-center';
+                    } else {
+                        icon.className = 'fas fa-volume-up text-xl w-6 h-6 flex items-center justify-center';
+                    }
+                };
 
                 if (muteBtn) {
-                    muteBtn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
+                    muteBtn.addEventListener('click', toggleMute);
+                }
 
-                        // Toggle both to keep in sync, though only one is visible/playing usually
-                        const isMuted = !video1.muted;
-                        video1.muted = isMuted;
-                        video2.muted = isMuted;
+                // Intersection Observer for Auto-Play/Pause
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        // In celebration mode, we only care about video1
+                        if (isCelebrationMode) {
+                            if (entry.target === video1 && celebrationReady) {
+                                // If 10% visible, continue playing
+                                if (entry.isIntersecting) video1.play().catch(e => { });
+                                else video1.pause();
+                            }
+                            return;
+                        }
 
-                        const icon = muteBtn.querySelector('i');
-                        if (isMuted) {
-                            icon.className = 'fas fa-volume-mute text-xl w-6 h-6 flex items-center justify-center';
+                        // Normal mode logic
+                        if (entry.isIntersecting) {
+                            // If video1 is visible (opacity 1), play it. If video2 is visible, play it.
+                            if (!video1.classList.contains('opacity-0')) video1.play().catch(e => { });
+                            if (!video2.classList.contains('opacity-0')) video2.play().catch(e => { });
                         } else {
-                            icon.className = 'fas fa-volume-up text-xl w-6 h-6 flex items-center justify-center';
+                            video1.pause();
+                            video2.pause();
                         }
                     });
-                }
+                }, { threshold: 0.25 }); // 10% visibility requirement
+
+                observer.observe(video1);
+                observer.observe(video2);
+
+                // Setup Functions
+                window.setupLoopingVideos = () => {
+                    if (isCelebrationMode) return;
+                    // Ensure standard src just in case
+                    // video1.src = "canvas/highlights.mp4"; 
+                    // (Assuming default HTML has this)
+
+                    video1.loop = false;
+                    video2.loop = false;
+
+                    video1.addEventListener('ended', onVideo1Ended);
+                    video2.addEventListener('ended', onVideo2Ended);
+                };
+
+                window.setupCelebrationVideo = () => {
+                    if (isCelebrationMode) return; // Already setup
+                    isCelebrationMode = true;
+
+                    // Clean up interactions
+                    video1.removeEventListener('ended', onVideo1Ended);
+                    video2.removeEventListener('ended', onVideo2Ended);
+
+                    // Clear any pending transitions
+                    clearTimeout(transitionTimeout);
+
+                    // Fade out video2 if playing
+                    fadeOut(video2);
+
+                    // Switch Video 1
+                    // Need to swap source. 
+                    // Note: Use full encoded path if needed, but relative path often works best.
+                    // Filename: "Caps Confluence  13 2026.MP4" (Double space)
+                    const newSrc = "canvas/Caps Confluence  13 2026.MP4";
+
+                    // Only change if different to avoid reload artifacts if called redundantly
+                    if (!video1.src.includes("Caps%20Confluence%20%2013%202026.MP4") && !video1.src.includes("Caps Confluence  13 2026.MP4")) {
+                        video1.src = newSrc;
+                        video1.load(); // Reload to apply new source
+                    }
+
+                    video1.loop = true;
+                    video1.setAttribute('loop', ''); // Ensure HTML attribute is set as backup
+
+                    // Fail-safe manual loop (in case browser loop fails or video has metadata issues)
+                    video1.addEventListener('ended', () => {
+                        if (isCelebrationMode) { // Double check mode
+                            video1.currentTime = 0;
+                            video1.play().catch(e => console.log("Fail-safe loop error:", e));
+                        }
+                    });
+
+                    // Ensure it is visible
+                    video1.classList.remove('opacity-0', 'pointer-events-none');
+
+                    // Hide Overlays
+                    const gradientOverlay = document.getElementById('video-gradient-overlay');
+                    const captionOverlay = document.getElementById('video-caption-overlay');
+                    if (gradientOverlay) gradientOverlay.style.display = 'none';
+                    if (captionOverlay) captionOverlay.style.display = 'none';
+
+                    // Play after curtain reveal (approx 2s delay to be safe)
+                    setTimeout(() => {
+                        celebrationReady = true;
+                        video1.play().catch(e => console.log("Celebration play error:", e));
+                    }, 2000);
+                };
+
+                // Initial Load Logic
+                // Always setup looping videos. If time is passed, triggerCelebration (in window.load) will override.
+                window.setupLoopingVideos();
             }
         });
     </script>
