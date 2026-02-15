@@ -343,6 +343,15 @@
         </div>
     </div>
 
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="https://drive.google.com/thumbnail?id=11zuFvz8D3AL_OEOZ3cbJ1uZ3XHFm-PE5&sz=s400" alt="Loading..."
+                class="loader-logo">
+            <div class="loader-circle"></div>
+        </div>
+    </div>
+
     <!-- Background Animation Layer -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <!-- Floating Animated Shapes -->
@@ -431,10 +440,40 @@
 
         <!-- Hero Section -->
         <header
-            class="container mx-auto min-h-screen md:min-h-[60vh] flex flex-col justify-center items-center text-center px-4 relative pb-32 md:pb-0 md:py-20">
+            class="container mx-auto min-h-screen md:min-h-[60vh] flex flex-col justify-center items-center text-center px-4 relative pb-32 md:pb-0 md:py-20 mb-[500px]">
             <div class="absolute inset-0 flex justify-center items-center opacity-30 pointer-events-none">
                 <div
                     class="w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-brand-blue opacity-40 blur-[100px] md:blur-[150px] rounded-full animate-pulse-slow">
+                </div>
+            </div>
+
+            <!-- Globe Background (Ideally visible only after reveal) -->
+            <div class="globe-container" id="hero-globe">
+                <div class="globe"></div>
+            </div>
+
+            <!-- Live Schedule Ticker -->
+            <div class="ticker-wrap" id="schedule-ticker">
+                <div class="ticker-move">
+                    <div class="ticker-item"><span class="ticker-time">10:00 - 10:30</span> INAUGURATION <i
+                            class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">10:35 - 11:10</span> Seminar: The Industry
+                        Interface <i class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">11:10 - 11:25</span> Tea Break & Networking <i
+                            class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">11:30 - 01:00</span> WORKSHOPS: Digital Marketing
+                        • AI for Business • Financial Literacy <i
+                            class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">01:00 - 02:00</span> Lunch & Speed Networking <i
+                            class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">02:00 - 03:00</span> Panel: Innovation at the
+                        Intersection <i class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">03:00 - 04:00</span> Fireside Chat: Curiosity as
+                        a Career Advantage <i class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">04:00 - 04:30</span> VALEDICTORY <i
+                            class="fas fa-circle text-[6px] align-middle ticker-separator"></i></div>
+                    <div class="ticker-item"><span class="ticker-time">04:30 - 05:00</span> HIGH TEA & MIC'D IN SHOWCASE
+                    </div>
                 </div>
             </div>
 
@@ -508,17 +547,247 @@
                 </div>
             </div>
 
+            <!-- Curtain Elements -->
+            <!-- Z-Index 40 to be above Hero Content (z-10) but below Navbar (z-50) -->
+            <!-- Fixed positioning to ensure full coverage regardless of container width -->
+            <div id="curtain-left"
+                class="fixed top-0 left-0 w-[51vw] h-screen bg-brand-darkblue z-40 transform -translate-x-full transition-transform duration-[1500ms] ease-in-out border-r-4 border-brand-yellow curtain-panel flex items-center justify-end overflow-hidden">
+                <div
+                    class="w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                </div>
+            </div>
+            <div id="curtain-right"
+                class="fixed top-0 right-0 w-[51vw] h-screen bg-brand-darkblue z-40 transform translate-x-full transition-transform duration-[1500ms] ease-in-out border-l-4 border-brand-yellow curtain-panel flex items-center justify-start overflow-hidden">
+                <div
+                    class="w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                </div>
+            </div>
+
+            <style>
+                /* Curtains start hidden off-screen (-100% and 100%) */
+
+                .curtain-closed {
+                    transform: translateX(0) !important;
+                }
+
+                /* Scramble Decode Effect */
+                .scramble-char {
+                    display: inline-block;
+                    color: #cbbb68;
+                    transition: color 0.3s ease;
+                    min-width: 0.6em;
+                    /* Prevent layout shift */
+                }
+
+                .scramble-char.decoding {
+                    color: #00fff9;
+                    /* Cyan while scrambling */
+                    text-shadow: 0 0 8px #00fff9;
+                }
+
+                .scramble-char.decoded {
+                    color: #cbbb68;
+                    /* Gold when locked */
+                    text-shadow: 0 0 15px rgba(203, 187, 104, 0.6);
+                }
+
+                /* Pulsing Glow Effect */
+                .pulse-glow {
+                    animation: pulse-gold 2s infinite ease-in-out;
+                }
+
+                @keyframes pulse-gold {
+
+                    0%,
+                    100% {
+                        text-shadow: 0 0 20px rgba(203, 187, 104, 0.6), 0 0 10px rgba(203, 187, 104, 0.4);
+                        transform: scale(1);
+                    }
+
+                    50% {
+                        text-shadow: 0 0 40px rgba(203, 187, 104, 1), 0 0 20px rgba(203, 187, 104, 0.8);
+                        transform: scale(1.02);
+                    }
+                }
+
+                /* Globe Animation */
+                .globe-container {
+                    position: absolute;
+                    top: 65%;
+                    /* Adjusted position relative to hero container */
+                    left: 50%;
+                    transform: translate(-50%, 0);
+                    width: 600px;
+                    height: 600px;
+                    z-index: -1;
+                    opacity: 0;
+                    transition: opacity 2s ease-in-out;
+                    pointer-events: none;
+                }
+
+                .globe {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    /* Political Map Texture */
+                    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1000px-World_map_-_low_resolution.svg.png');
+                    background-size: 200% 100%;
+                    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(203, 187, 104, 0.4);
+                    animation: rotateGlobe 30s linear infinite;
+                    perspective: 1000px;
+                    transform-style: preserve-3d;
+                    /* Style the map to fit the theme (Desaturate and Tint) */
+                    filter: sepia(30%) hue-rotate(180deg) contrast(1.2) brightness(0.8);
+                }
+
+                .globe::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    border-radius: 50%;
+                    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 60%);
+                    box-shadow: -20px -20px 50px rgba(0, 0, 0, 0.5) inset;
+                    mix-blend-mode: overlay;
+                }
+
+                @keyframes rotateGlobe {
+                    0% {
+                        background-position: 0 0;
+                    }
+
+                    100% {
+                        background-position: -200% 0;
+                    }
+                }
+
+                /* Preloader */
+                #preloader {
+                    position: fixed;
+                    inset: 0;
+                    background-color: #0a0a0a;
+                    z-index: 99999;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    transition: opacity 0.5s ease-out, visibility 0.5s;
+                }
+
+                .loader-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 1.5rem;
+                }
+
+                .loader-circle {
+                    width: 60px;
+                    height: 60px;
+                    border: 4px solid rgba(48, 87, 146, 0.3);
+                    border-top: 4px solid #cbbb68;
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                }
+
+                .loader-logo {
+                    height: 40px;
+                    width: auto;
+                    animation: pulse-gold 2s infinite ease-in-out;
+                }
+
+                @keyframes spin {
+                    0% {
+                        transform: rotate(0deg);
+                    }
+
+                    100% {
+                        transform: rotate(360deg);
+                    }
+                }
+
+                /* Schedule Ticker */
+                .ticker-wrap {
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    background: rgba(10, 20, 40, 0.95);
+                    border-top: 1px solid rgba(203, 187, 104, 0.3);
+                    z-index: 999;
+                    overflow: hidden;
+                    height: 50px;
+                    display: flex;
+                    align-items: center;
+                    opacity: 0;
+                    transform: translateY(100%);
+                    transition: all 1s ease-in-out;
+                    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.5);
+                }
+
+                .ticker-move {
+                    display: flex;
+                    white-space: nowrap;
+                    animation: ticker 60s linear infinite;
+                    min-width: 100%;
+                }
+
+                /* Pause on hover */
+                .ticker-wrap:hover .ticker-move {
+                    animation-play-state: paused;
+                }
+
+                .ticker-item {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 0 3rem;
+                    font-size: 0.9rem;
+                    color: #e2e8f0;
+                    font-family: 'Montserrat', sans-serif;
+                    letter-spacing: 0.05em;
+                }
+
+                .ticker-time {
+                    color: #cbbb68;
+                    font-weight: 700;
+                    margin-right: 0.8rem;
+                }
+
+                .ticker-separator {
+                    color: #305792;
+                    margin-left: 1rem;
+                }
+
+                @keyframes ticker {
+                    0% {
+                        transform: translateX(0);
+                    }
+
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+            </style>
+
             <script>
                 // Countdown Logic
                 // Target Date: Feb 16, 2026
-                const targetDate = new Date('February 16, 2026 10:00:00').getTime();
+                // Target Date: Feb 16, 2026 10:00 AM
+                const targetDate = new Date("Feb 16, 2026 10:00:00").getTime();
+
+                // State to prevent re-triggering
+                let animationTriggered = false;
 
                 function updateCountdown() {
                     const now = new Date().getTime();
                     const distance = targetDate - now;
 
+                    if (distance < 0 && !animationTriggered) {
+                        animationTriggered = true;
+                        triggerCelebration();
+                        return;
+                    }
+
                     if (distance < 0) {
-                        document.getElementById('countdown').innerHTML = "<div class='col-span-4 text-2xl text-brand-yellow'>The Summit Has Begun!</div>";
+                        // Static "Done" State: handled by triggerCelebration
                         return;
                     }
 
@@ -533,8 +802,207 @@
                     document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
                 }
 
-                setInterval(updateCountdown, 1000);
-                updateCountdown(); // Initial call
+                // Import Confetti Library
+                const script = document.createElement('script');
+                script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
+                document.head.appendChild(script);
+
+                function triggerCelebration() {
+                    // 1. Close Curtains (Slide In to Center)
+                    const left = document.getElementById('curtain-left');
+                    const right = document.getElementById('curtain-right');
+
+                    // Add class to move them to 0 (Center)
+                    left.classList.add('curtain-closed');
+                    right.classList.add('curtain-closed');
+
+                    // 2. Wait for close (1.5s), change text, then Open
+                    setTimeout(() => {
+                        // Change Content Behind Curtain
+                        const h1 = document.querySelector('h1');
+                        const h2 = document.querySelector('h2');
+                        const p = document.querySelector('p.uppercase'); // "Welcome to..."
+                        const countdown = document.getElementById('countdown');
+
+                        // Fade out old elements instantly (they are covered)
+                        if (p) p.style.display = 'none';
+                        if (countdown) countdown.style.display = 'none';
+
+                        // Scramble/Decode Effect
+                        scrambleDecode(h1, "WE ARE LIVE");
+                        h1.classList.add('text-brand-yellow'); // Base color
+                        h1.classList.remove('text-white'); // ensure no conflict
+                        h1.classList.add('mt-24', 'md:mt-32'); // Move text down to center
+
+                        h2.innerText = "The Future Begins Now";
+                        h2.classList.add('text-white', 'scale-110');
+
+                        // Remove ONLY the Main Hero Register Button (Keep Nav Button)
+                        const heroBtn = document.querySelector('header a[href="submission.html"]');
+                        if (heroBtn) {
+                            heroBtn.style.display = 'none';
+                        }
+
+                        // 3. Open Curtains (Slide Out)
+                        // Remove the class to revert to default state (off-screen)
+                        left.classList.remove('curtain-closed');
+                        right.classList.remove('curtain-closed');
+
+                        // 4. Trigger Confetti & Fireworks (After Curtains Open)
+                        setTimeout(() => {
+                            launchCelebration();
+                        }, 800);
+                    }, 1600);
+                }
+
+                function launchCelebration() {
+                    // Calculate 5 PM Tomorrow
+                    const now = new Date();
+                    const tomorrow = new Date(now);
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    tomorrow.setHours(17, 0, 0, 0); // 5:00 PM
+
+                    const duration = tomorrow.getTime() - now.getTime();
+                    const animationEnd = Date.now() + duration;
+                    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 50 };
+
+                    function randomInRange(min, max) {
+                        return Math.random() * (max - min) + min;
+                    }
+
+                    const interval = setInterval(function () {
+                        const timeLeft = animationEnd - Date.now();
+
+                        if (timeLeft <= 0) {
+                            return clearInterval(interval);
+                        }
+
+                        const particleCount = 50 * (timeLeft / duration); // Decays over time? No, we want it constant or maybe less intense?
+                        // Actually, for 24 hours, particleCount based on timeLeft/duration will fade out extremely slowly. 
+                        // Let's keep a constant low flow for long duration.
+
+                        // 1. Realistic Fireworks (Bursts)
+                        // Trigger less frequently than the rain (e.g., 20% chance per tick)
+                        if (Math.random() < 0.25) {
+                            confetti({
+                                startVelocity: 30,
+                                spread: 360,
+                                ticks: 60,
+                                zIndex: 50,
+                                particleCount: 80, // More particles for a burst
+                                origin: {
+                                    x: randomInRange(0.1, 0.9),
+                                    y: Math.random() - 0.2 // Shoot from bottom-ish? Or explode in sky?
+                                    // "Look like fireworks" -> Explosion in sky.
+                                    // Let's explode at y=0.3 to 0.5
+                                },
+                                // Gravity 1 is normal. 
+                                // Fireworks usually shoot up then explode. The library emits from 'origin'.
+                                // If we want them to look like explosions, we emit from a point in the sky.
+                            });
+
+                            // Let's also do the 'Shoot Up' effect?
+                            // The library doesn't easily chain 'shoot then explode'.
+                            // Direct explosion is best.
+                            // Let's randomize colors for each burst
+                            /* 
+                               confetti({ ... colors: ... }) 
+                            */
+                        }
+
+                        // 1b. Constant Low-Level Fireworks from Bottom (Optional, maybe remove if it clashes?)
+                        // Let's Replace the previous "side streams" with just the big bursts above.
+
+                        // 2. Confetti Falling from Top (Rain Effect) - KEEP THIS
+                        // Trigger every tick
+                        confetti({
+                            particleCount: 1,
+                            startVelocity: 0,
+                            ticks: 300,
+                            gravity: 0.6,
+                            origin: {
+                                x: Math.random(),
+                                y: 0
+                            },
+                            // Mix of colors
+                            colors: ['#cbbb68', '#1e3258', '#ffffff', '#FFD700'],
+                            shapes: ['circle', 'square'],
+                            drift: randomInRange(-0.4, 0.4),
+                            scalar: randomInRange(0.8, 1.2)
+                        });
+
+                    }, 200); // Trigger check every 200ms
+                }
+
+                // Scramble/Decode Text Effect
+                function scrambleDecode(element, finalText) {
+                    const chars = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                    const letters = finalText.split('');
+                    const totalDuration = 4000; // 4 seconds total
+                    const perCharDelay = totalDuration / letters.length; // Stagger lock-in
+
+                    // Create spans for each character
+                    element.innerHTML = letters.map((char, i) => {
+                        if (char === ' ') return '<span class="scramble-char">&nbsp;</span>';
+                        return `<span class="scramble-char decoding" data-final="${char}" data-index="${i}">${chars[Math.floor(Math.random() * chars.length)]}</span>`;
+                    }).join('');
+
+                    const spans = element.querySelectorAll('.scramble-char[data-final]');
+
+                    // Reveal Globe
+                    const globe = document.getElementById('hero-globe');
+                    if (globe) globe.style.opacity = "0.6";
+
+                    // Reveal Ticker & Setup Seamless Loop
+                    const ticker = document.getElementById('schedule-ticker');
+                    if (ticker) {
+                        ticker.style.opacity = "1";
+                        ticker.style.transform = "translateY(0)";
+
+                        // Duplicate content for seamless loop
+                        const tickerMove = ticker.querySelector('.ticker-move');
+                        if (tickerMove && tickerMove.childElementCount < 20) { // Prevent multiple clones if triggered multiple times
+                            tickerMove.innerHTML += tickerMove.innerHTML;
+                        }
+                    }
+
+                    // Update Titles with Character-wise Glitchrapidly
+                    const scrambleInterval = setInterval(() => {
+                        spans.forEach(span => {
+                            if (!span.classList.contains('decoded')) {
+                                span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                            }
+                        });
+                    }, 50); // Cycle every 50ms
+
+                    // Lock in characters one by one
+                    spans.forEach((span, index) => {
+                        setTimeout(() => {
+                            span.textContent = span.getAttribute('data-final');
+                            span.classList.remove('decoding');
+                            span.classList.add('decoded');
+                        }, perCharDelay * index + 300); // 300ms initial scramble before first lock
+                    });
+
+                    // Stop scrambling after all are decoded
+                    setTimeout(() => {
+                        clearInterval(scrambleInterval);
+                        element.classList.add('pulse-glow'); // Start breathing effect
+                    }, totalDuration + 500);
+                }
+
+                // Start everything only after load
+                window.addEventListener('load', () => {
+                    const preloader = document.getElementById('preloader');
+                    if (preloader) {
+                        preloader.style.opacity = '0';
+                        preloader.style.visibility = 'hidden';
+                    }
+
+                    // Start Countdown Loop
+                    setInterval(updateCountdown, 1000);
+                    updateCountdown(); // Initial call
+                });
 
                 // Seat Counter Logic
                 (async function fetchStats() {
@@ -547,8 +1015,6 @@
                         if (data.success) {
                             const seatsLeft = data.seatsLeft;
                             const totalEntries = data.totalEntries; // Display x+1 as requested
-
-
                         }
                     } catch (e) {
                         console.error("Failed to fetch seat count", e);
@@ -781,9 +1247,20 @@
             <div class="h-full w-full">
                 <div class="relative overflow-hidden group">
                     <!-- Video -->
-                    <video id="highlight-video" class="w-full h-auto object-cover max-h-screen" loop muted playsinline>
+                    <!-- Video 1 -->
+                    <video id="highlight-video"
+                        class="w-full h-auto object-cover max-h-screen transition-opacity duration-1000" muted
+                        playsinline>
+                        <!-- Removed loop attribute so it ends -->
                         <source src="canvas/highlights.mp4" type="video/mp4">
                         Your browser does not support the video tag.
+                    </video>
+
+                    <!-- Video 2 (Hidden Initially) -->
+                    <video id="highlight-video-2"
+                        class="absolute inset-0 w-full h-auto object-cover max-h-screen transition-opacity duration-1000 opacity-0 pointer-events-none"
+                        muted playsinline>
+                        <source src="canvas/2.MP4" type="video/mp4">
                     </video>
 
                     <!-- Overlay/Gradient -->
@@ -1543,13 +2020,54 @@
 
                 // Mute Toggle Logic
                 const muteBtn = document.getElementById('mute-toggle');
+
+                // Video Sequence Logic
+                const video1 = document.getElementById('highlight-video');
+                const video2 = document.getElementById('highlight-video-2');
+                const transitionDelay = 1500; // 1.5 seconds
+
+                // Helper to fade out and pause
+                const fadeOut = (vid) => {
+                    vid.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => vid.pause(), 1000); // Pause after fade
+                };
+
+                // Helper to fade in and play
+                const fadeIn = (vid, sourceVid) => {
+                    vid.currentTime = 0;
+                    vid.classList.remove('opacity-0', 'pointer-events-none');
+                    vid.play().catch(e => console.log("Play error:", e));
+                    vid.muted = sourceVid.muted; // Sync mute
+                };
+
+                // Play 2 when 1 ends
+                video1.addEventListener('ended', () => {
+                    fadeOut(video1);
+                    setTimeout(() => {
+                        fadeIn(video2, video1);
+                    }, transitionDelay);
+                });
+
+                // Play 1 when 2 ends (Loop)
+                video2.addEventListener('ended', () => {
+                    fadeOut(video2);
+                    setTimeout(() => {
+                        fadeIn(video1, video2);
+                    }, transitionDelay);
+                });
+
                 if (muteBtn) {
                     muteBtn.addEventListener('click', (e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        video.muted = !video.muted;
+
+                        // Toggle both to keep in sync, though only one is visible/playing usually
+                        const isMuted = !video1.muted;
+                        video1.muted = isMuted;
+                        video2.muted = isMuted;
+
                         const icon = muteBtn.querySelector('i');
-                        if (video.muted) {
+                        if (isMuted) {
                             icon.className = 'fas fa-volume-mute text-xl w-6 h-6 flex items-center justify-center';
                         } else {
                             icon.className = 'fas fa-volume-up text-xl w-6 h-6 flex items-center justify-center';
